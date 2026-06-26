@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assembleia de Deus — Campo de Unaí/MG</title>
+<meta name="description" content="Igreja Evangélica Assembleia de Deus, Ministério de Madureira, Campo de Unaí/MG. Venha nos visitar e fazer parte da nossa família.">
+<meta property="og:title" content="Assembleia de Deus — Campo de Unaí/MG">
+<meta property="og:description" content="Uma igreja que transforma vidas pelo poder do Espírito Santo. Cultos semanais em Unaí, MG.">
+<meta property="og:type" content="website">
+<!-- GA4/Plausible aqui -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Assembleia de Deus — Campo de Unaí",
+  "description": "Igreja Evangélica Assembleia de Deus, Ministério de Madureira, Campo de Unaí/MG",
+  "address": {"@type": "PostalAddress", "addressLocality": "Unaí", "addressRegion": "MG", "addressCountry": "BR"},
+  "telephone": "+55-38-99999-0000",
+  "sameAs": ["https://www.instagram.com/aducampo.sede"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Sora', sans-serif; background: #FFFFFF; color: #0A0A0A; line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: 'Sora', sans-serif; }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── TOKENS ── */
+:root {
+  --navy: #0F2044;
+  --navy-mid: #1A3060;
+  --navy-light: #243a6b;
+  --gold: #C8922A;
+  --gold-light: #E8A93A;
+  --white: #FFFFFF;
+  --off: #FAFAFA;
+  --gray: #525252;
+  --gray-light: #6B7280;
+  --border: #E5E7EB;
+  --radius: 8px;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--navy);
+  height: 68px; display: flex; align-items: center;
+  padding: 0 48px; gap: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo img { width: 46px; height: 46px; object-fit: contain; border-radius: 50%; }
+.nav-logo-text { display: flex; flex-direction: column; }
+.nav-logo-title { font-size: 13px; font-weight: 600; color: var(--white); letter-spacing: 0.02em; line-height: 1.2; }
+.nav-logo-sub { font-size: 10px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; margin-left: auto; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); letter-spacing: 0.02em; transition: color 0.2s; cursor: pointer; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 600; padding: 10px 22px; border: none; border-radius: var(--radius); letter-spacing: 0.02em; transition: transform 0.2s, opacity 0.2s; }
+.nav-cta:hover { transform: scale(1.02); opacity: 0.92; }
+.nav-hamburger { display: none; background: none; border: none; color: white; font-size: 24px; margin-left: auto; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  min-height: 92vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 80px 24px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,146,42,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,146,42,0.12); border: 1px solid rgba(200,146,42,0.3);
+  border-radius: 100px; padding: 6px 16px; margin-bottom: 28px;
+  font-size: 12px; font-weight: 500; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
+  position: relative;
+}
+.hero-logo { width: 110px; height: 110px; object-fit: contain; border-radius: 50%; margin: 0 auto 28px; position: relative; }
+.hero h1 {
+  font-size: clamp(36px, 6vw, 68px); font-weight: 700;
+  color: var(--white); line-height: 1.08; letter-spacing: -0.02em;
+  max-width: 720px; margin: 0 auto 8px; position: relative;
+}
+.hero h1 span { color: var(--gold); }
+.hero-sub {
+  font-size: clamp(15px, 2vw, 18px); font-weight: 300; color: rgba(255,255,255,0.55);
+  max-width: 480px; margin: 16px auto 40px; line-height: 1.6; position: relative;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+  font-size: 15px; font-weight: 600; padding: 15px 32px;
+  border: none; border-radius: var(--radius); letter-spacing: 0.01em;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-primary:hover { transform: scale(1.02); opacity: 0.92; }
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,0.75);
+  font-size: 15px; font-weight: 500; padding: 15px 24px;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-stats {
+  position: relative; margin-top: 72px;
+  display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+  padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat .num { font-size: 36px; font-weight: 700; color: var(--white); line-height: 1; }
+.hero-stat .num span { color: var(--gold); }
+.hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+/* ── QUICK ACCESS ── */
+.quick { background: var(--off); padding: 48px 24px; border-bottom: 1px solid var(--border); }
+.quick-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.quick-item {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 20px 12px; border-radius: var(--radius); background: var(--white);
+  border: 1px solid var(--border); cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.quick-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+.quick-icon {
+  width: 44px; height: 44px; background: var(--navy);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.quick-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+.quick-label { font-size: 12px; font-weight: 500; color: var(--gray); text-align: center; }
+
+/* ── SECTION BASE ── */
+.section { padding: 96px 24px; }
+.section-dark { background: var(--navy); }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 12px; font-weight: 500; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+.section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+.section-title.light { color: var(--white); }
+.section-sub { font-size: 17px; font-weight: 300; color: var(--gray); max-width: 560px; line-height: 1.6; }
+.section-sub.light { color: rgba(255,255,255,0.45); }
+.section-header { margin-bottom: 56px; }
+.divider { width: 100%; height: 1px; background: var(--border); margin: 0; }
+.divider-dark { background: rgba(255,255,255,0.06); }
+
+/* ── PASTOR ── */
+.pastor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.pastor-photo-wrap { position: relative; }
+.pastor-photo {
+  width: 100%; aspect-ratio: 4/5; background: var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.pastor-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pastor-photo-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: var(--gray-light); font-size: 13px; text-align: center; padding: 40px;
+}
+.pastor-photo-placeholder svg { width: 48px; height: 48px; stroke: var(--border); fill: none; stroke-width: 1; }
+.pastor-badge {
+  position: absolute; bottom: -20px; left: 24px;
+  background: var(--gold); color: var(--navy);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 10px 20px; border-radius: var(--radius);
+}
+.pastor-content { padding-top: 20px; }
+.pastor-content blockquote {
+  font-size: clamp(20px, 2.5vw, 28px); font-weight: 300; color: var(--navy);
+  line-height: 1.5; margin-bottom: 24px; letter-spacing: -0.01em;
+  border-left: 3px solid var(--gold); padding-left: 24px; font-style: italic;
+}
+.pastor-content p { font-size: 16px; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+.pastor-name { font-size: 18px; font-weight: 600; color: var(--navy); margin-top: 32px; }
+.pastor-role { font-size: 13px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+/* ── CULTOS ── */
+.cultos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.culto-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: 32px 28px;
+  transition: border-color 0.25s, background 0.25s;
+}
+.culto-card:hover { border-color: rgba(200,146,42,0.4); background: rgba(200,146,42,0.04); }
+.culto-day {
+  display: inline-block; background: var(--gold); color: var(--navy);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 4px; margin-bottom: 16px;
+}
+.culto-card h3 { font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+.culto-card .time { font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+.culto-card p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* ── DESTAQUES ── */
+.destaques-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.destaque-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: border-color 0.2s, transform 0.2s;
+}
+.destaque-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.destaque-img {
+  width: 100%; aspect-ratio: 16/9; background: var(--off);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.destaque-img img { width: 100%; height: 100%; object-fit: cover; }
+.destaque-img-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; flex-direction: column; gap: 8px;
+  color: var(--border); font-size: 12px;
+}
+.destaque-img-placeholder svg { width: 32px; height: 32px; stroke: var(--border); fill: none; stroke-width: 1.5; }
+.destaque-info { padding: 20px; }
+.destaque-tag { font-size: 11px; font-weight: 500; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.destaque-info h3 { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+.destaque-info p { font-size: 14px; color: var(--gray); margin-top: 6px; line-height: 1.5; }
+
+/* ── EVENTOS ── */
+.eventos-list { display: flex; flex-direction: column; gap: 1px; }
+.evento-item {
+  display: flex; align-items: center; gap: 24px;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+  transition: padding-left 0.2s;
+}
+.evento-item:hover { padding-left: 8px; }
+.evento-date {
+  min-width: 72px; text-align: center;
+  background: var(--navy); border-radius: var(--radius); padding: 12px 8px;
+}
+.evento-date .day { font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; }
+.evento-date .month { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+.evento-info h3 { font-size: 17px; font-weight: 600; color: var(--navy); }
+.evento-info p { font-size: 14px; color: var(--gray); margin-top: 4px; }
+.evento-arrow { margin-left: auto; color: var(--gold); font-size: 20px; opacity: 0.5; }
+
+/* ── VERSÍCULO ── */
+.versiculo { text-align: center; padding: 80px 24px; background: var(--navy); }
+.versiculo blockquote {
+  font-size: clamp(22px, 3vw, 36px); font-weight: 300; color: var(--white);
+  line-height: 1.5; max-width: 760px; margin: 0 auto 16px;
+  font-style: italic; letter-spacing: -0.01em;
+}
+.versiculo cite { font-size: 14px; color: var(--gold); letter-spacing: 0.1em; font-style: normal; text-transform: uppercase; }
+
+/* ── FOOTER ── */
+footer {
+  background: #060f20; padding: 64px 24px 28px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-top { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.footer-brand { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+.footer-brand img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; flex-shrink: 0; }
+.footer-brand-name { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.4; }
+.footer-brand-sub { font-size: 11px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.7; margin-top: 4px; }
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.footer-social a:hover { background: var(--gold); }
+.footer-social svg { width: 16px; height: 16px; fill: white; }
+.footer-col h4 { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.35); transition: color 0.2s; cursor: pointer; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1200px; margin: 28px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+.footer-cnpj { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+/* ── PAGE 2: GALERIA ── */
+.galeria-page { background: var(--white); min-height: 100vh; }
+.galeria-hero { background: var(--navy); padding: 80px 24px 60px; text-align: center; }
+.galeria-hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--white); letter-spacing: -0.02em; margin-bottom: 12px; }
+.galeria-hero p { font-size: 16px; color: rgba(255,255,255,0.45); font-weight: 300; }
+.galeria-body { max-width: 1200px; margin: 0 auto; padding: 64px 24px; }
+.galeria-section { margin-bottom: 72px; }
+.galeria-section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.galeria-section-title { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+.galeria-section-month { font-size: 12px; font-weight: 500; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+.galeria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.galeria-slot {
+  aspect-ratio: 4/3; border-radius: var(--radius);
+  border: 2px dashed var(--border); background: var(--off);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  overflow: hidden; position: relative;
+}
+.galeria-slot:hover { border-color: var(--gold); background: rgba(200,146,42,0.03); }
+.galeria-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--radius) - 2px); }
+.galeria-slot-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.galeria-slot svg { width: 32px; height: 32px; stroke: var(--border); fill: none; stroke-width: 1.5; }
+.galeria-slot-label { font-size: 12px; color: var(--gray-light); font-weight: 500; text-align: center; }
+.galeria-slot-num {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--gold); color: var(--navy);
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+}
+
+/* ── LIGHTBOX ── */
+#lb { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999; align-items: center; justify-content: center; }
+#lb.open { display: flex; }
+#lb-img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: var(--radius); }
+#lb-close { position: absolute; top: 20px; right: 28px; background: none; border: none; color: white; font-size: 36px; cursor: pointer; opacity: 0.6; transition: opacity 0.2s; line-height: 1; }
+#lb-close:hover { opacity: 1; }
+#lb-counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+
+/* ── ANIMAÇÕES ── */
+.fade { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade.in { opacity: 1; transform: translateY(0); }
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  background: #25D366; color: white;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+  transition: transform 0.2s;
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 26px; height: 26px; fill: white; }
+.wa-float {
+  border: none; /* já deve ter, só confirme */
+}
+
+/* - ESCONDER CAMINHO DOS WHATS NO NAVEGADOR - */
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.social-btn:hover {
+  background: var(--gold);
+}
+.social-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: block; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .pastor-grid { grid-template-columns: 1fr; gap: 48px; }
+  .cultos-grid { grid-template-columns: 1fr 1fr; }
+  .quick-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .section { padding: 64px 20px; }
+  .destaques-grid { grid-template-columns: 1fr 1fr; }
+  .cultos-grid { grid-template-columns: 1fr; }
+  .galeria-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 28px; padding-top: 28px; }
+}
+@media (max-width: 540px) {
+  .quick-grid { grid-template-columns: repeat(3, 1fr); }
+  .destaques-grid { grid-template-columns: 1fr; }
+  .galeria-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ PAGE 1: HOME ════════ -->
+<div id="page-home" class="page active">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="goHome()" style="cursor:pointer;">
+    <img src="Imagens/LOGO ADUC.jpg" alt="Logo Assembleia de Deus Campo de Unaí">
+    <div class="nav-logo-text">
+      <span class="nav-logo-title">Assembleia de Deus</span>
+      <span class="nav-logo-sub">Campo de Unaí · MG</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="sec('pastor')">Pastor</a></li>
+    <li><a onclick="sec('cultos')">Cultos</a></li>
+    <li><a onclick="sec('destaques')">Destaques</a></li>
+    <li><a onclick="sec('eventos')">Eventos</a></li>
+    <li><a onclick="goGaleria()">Fotos</a></li>
+  </ul>
+  <button class="nav-cta" onclick="wa('Olá! Vim pelo site e gostaria de mais informações sobre a Assembleia de Deus de Unaí.')">Falar conosco</button>
+  <button class="nav-hamburger" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;background:var(--navy);padding:20px 24px;border-bottom:1px solid rgba(255,255,255,0.06);">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;">
+    <li><a onclick="sec('pastor');toggleMobileMenu()" style="font-size:15px;color:rgba(255,255,255,0.7);cursor:pointer;">Pastor</a></li>
+    <li><a onclick="sec('cultos');toggleMobileMenu()" style="font-size:15px;color:rgba(255,255,255,0.7);cursor:pointer;">Cultos</a></li>
+    <li><a onclick="sec('destaques');toggleMobileMenu()" style="font-size:15px;color:rgba(255,255,255,0.7);cursor:pointer;">Destaques</a></li>
+    <li><a onclick="sec('eventos');toggleMobileMenu()" style="font-size:15px;color:rgba(255,255,255,0.7);cursor:pointer;">Eventos</a></li>
+    <li><a onclick="goGaleria();toggleMobileMenu()" style="font-size:15px;color:rgba(255,255,255,0.7);cursor:pointer;">Fotos</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-eyebrow">Igreja Evangélica · Ministério de Madureira</div>
+  <img src="Imagens/LOGO ADUC.jpg" alt="Logo Assembleia de Deus Campo de Unaí" class="hero-logo fade">
+  <h1 class="fade">Uma Igreja que <span>transforma</span> vidas</h1>
+  <p class="hero-sub fade">Pregando o Evangelho com poder e amor em Unaí e região desde 1960.</p>
+  <div class="hero-actions fade">
+    <button class="btn-primary" onclick="sec('cultos')">Ver horários de culto</button>
+    <button class="btn-ghost" onclick="goGaleria()">Ver galeria de fotos</button>
+  </div>
+  <div class="hero-stats fade">
+    <div class="hero-stat"><div class="num">60<span>+</span></div><div class="lbl">Anos de história</div></div>
+    <div class="hero-stat"><div class="num">12<span>+</span></div><div class="lbl">Congregações</div></div>
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">Cultos por semana</div></div>
+  </div>
+</section>
+
+<!-- ACESSO RÁPIDO -->
+<div class="quick">
+  <div class="quick-grid">
+    <div class="quick-item" onclick="sec('cultos')">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <span class="quick-label">Cultos</span>
+    </div>
+    <div class="quick-item" onclick="sec('pastor')">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <span class="quick-label">Pastor</span>
+    </div>
+    <div class="quick-item" onclick="goGaleria()">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg></div>
+      <span class="quick-label">Galeria</span>
+    </div>
+    <div class="quick-item" onclick="sec('destaques')">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+      <span class="quick-label">Destaques</span>
+    </div>
+    <div class="quick-item" onclick="sec('eventos')">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <span class="quick-label">Eventos</span>
+    </div>
+    <div class="quick-item" onclick="wa('Olá! Gostaria de falar com a secretaria da Assembleia de Deus de Unaí.')">
+      <div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg></div>
+      <span class="quick-label">Contato</span>
+    </div>
+  </div>
+</div>
+
+<!-- PASTOR -->
+<section class="section" id="pastor">
+  <div class="container">
+    <div class="pastor-grid">
+      <div class="pastor-photo-wrap fade">
+        <div class="pastor-photo">
+          <!-- SUBSTITUA pelo caminho da foto real: <img src="fotos/pastor.jpg" alt="Pastor Presidente"> -->
+          <img src="Imagens/pr. presidente/pr._julio-removebg-preview.png" alt="Pastor Presidente">
+        </div>
+        <div class="pastor-badge">Pastor Presidente</div>
+      </div>
+      <div class="pastor-content fade">
+        <div class="section-label">Palavra do Pastor</div>
+        <h2 class="section-title">Pr. Júlio <br>Pastor Presidente]</h2>
+        <blockquote>
+          "Substitua este texto pela palavra do pastor — uma mensagem de boas-vindas ou reflexão bíblica que inspire os visitantes."
+        </blockquote>
+        <p>Coloque aqui um breve histórico do pastor: sua trajetória ministerial, há quantos anos serve em Unaí, sua visão para a Igreja e a comunidade.</p>
+        <p>Este espaço pode ser atualizado mensalmente com novas mensagens e reflexões.</p>
+        <div class="pastor-name">Júlio Completo do Pastor</div>
+        <div class="pastor-role">Pastor Presidente — AD Campo de Unaí</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VERSÍCULO -->
+<div class="versiculo">
+  <blockquote>"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."</blockquote>
+  <cite>João 3:16</cite>
+</div>
+
+<!-- CULTOS -->
+<section class="section section-dark" id="cultos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Programação Semanal</div>
+      <h2 class="section-title light">Horários de <span style="color:var(--gold)">Culto</span></h2>
+      <p class="section-sub light">Venha nos visitar. Você é sempre bem-vindo na casa do Senhor.</p>
+    </div>
+    <div class="cultos-grid">
+      <div class="culto-card fade">
+        <div class="culto-day">Domingo</div>
+        <h3>Escola Bíblica</h3>
+        <div class="time">09h00</div>
+        <p>EBD para todas as idades. Estudo aprofundado das Escrituras em turmas organizadas por faixa etária.</p>
+      </div>
+      <div class="culto-card fade">
+        <div class="culto-day">Domingo</div>
+        <h3>Culto da Família</h3>
+        <div class="time">19h</div>
+        <p>Culto de celebração com louvor, adoração e pregação da Palavra de Deus para toda a família.</p>
+      </div>
+      <div class="culto-card fade">
+        <div class="culto-day">Terça-feira</div>
+        <h3>Culto de Ensino</h3>
+        <div class="time">19h30</div>
+        <p>Aprofundamento nas Escrituras com o pastor. Perguntas e reflexões sobre a Palavra de Deus.</p>
+      </div>
+      <div class="culto-card fade">
+        <div class="culto-day">Quarta-feira</div>
+        <h3>Curso Básico de Teologia</h3>
+        <div class="time">19h30</div>
+        <p>Noite de aprendizado e conhecimento bíblico com curso básico de Teologia STPLM.</p>
+      </div>
+      <div class="culto-card fade">
+        <div class="culto-day">Quinta-feira</div>
+        <h3>Consagração</h3>
+        <div class="time">07h</div>
+        <p>Manhão de consagaração, pedidos de orações e muita comunhão.</p>
+      </div>
+      <div class="culto-card fade">
+        <div class="culto-day">Quinta-feira</div>
+        <h3>Culto da Vitória</h3>
+        <div class="time">19h30</div>
+        <p>Noite profética e intercessão pelas família e causas impossíveis.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn-primary" onclick="wa('Olá! Gostaria de saber mais sobre os cultos da Assembleia de Deus de Unaí.')">Falar pelo WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUES -->
+<section class="section" id="destaques">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Informações da Igreja</div>
+      <h2 class="section-title">Destaques</h2>
+      <p class="section-sub">Confira os principais informativos e comunicados da nossa Igreja.</p>
+    </div>
+    <div class="destaques-grid">
+      <div class="destaque-card fade">
+        <div class="destaque-img">
+          <!-- <img src="fotos/destaque1.jpg" alt="Destaque 1"> -->
+          <div class="destaque-img-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+            <span>Foto do destaque</span>
+          </div>
+        </div>
+        <div class="destaque-info">
+          <div class="destaque-tag">Aviso</div>
+          <h3>[Título do Destaque 1]</h3>
+          <p>Substitua por informação relevante da Igreja — avisos, datas especiais, comunicados.</p>
+        </div>
+      </div>
+      <div class="destaque-card fade">
+        <div class="destaque-img">
+          <div class="destaque-img-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+            <span>Foto do destaque</span>
+          </div>
+        </div>
+        <div class="destaque-info">
+          <div class="destaque-tag">Evento</div>
+          <h3>[Título do Destaque 2]</h3>
+          <p>Substitua por informação relevante da Igreja — evento especial, congresso, campanha.</p>
+        </div>
+      </div>
+      <div class="destaque-card fade">
+        <div class="destaque-img">
+          <div class="destaque-img-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+            <span>Foto do destaque</span>
+          </div>
+        </div>
+        <div class="destaque-info">
+          <div class="destaque-tag">Programação</div>
+          <h3>[Título do Destaque 3]</h3>
+          <p>Substitua por informação relevante da Igreja — programação especial, reunião ministerial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EVENTOS -->
+<section class="section" id="eventos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Agenda</div>
+      <h2 class="section-title">Próximos Eventos</h2>
+      <p class="section-sub">Confira os próximos eventos e congressos da Assembleia de Deus de Unaí.</p>
+    </div>
+    <div class="eventos-list fade">
+      <div class="evento-item">
+        <div class="evento-date"><div class="day">30</div><div class="month">Jul</div></div>
+        <div class="evento-info"><h3>CONGRESSO CIBEUNA</h3><p>Congresso de mulheres.</p></div>
+        <div class="evento-arrow">→</div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-date"><div class="day">21</div><div class="month">Jul</div></div>
+        <div class="evento-info"><h3>CONGRESSO JOVENS</h3><p>Congresso de Jovens.</p></div>
+        <div class="evento-arrow">→</div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-date"><div class="day">30</div><div class="month">Set</div></div>
+        <div class="evento-info"><h3>ENCONTRO</h3><p>Encontro de casais 2026.</p></div>
+        <div class="evento-arrow">→</div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-date"><div class="day">30</div><div class="month">Nov</div></div>
+        <div class="evento-info"><h3>FORMATURA</h3><p>Formatura do cruso de Teologia.</p></div>
+        <div class="evento-arrow">→</div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-date"><div class="day">31</div><div class="month">Dez</div></div>
+        <div class="evento-info"><h3>CULTO DA VIRADA</h3><p>Culto da Virada.</p></div>
+        <div class="evento-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">
+        <img src="Imagens/LOGO ADUC.jpg" alt="Logo AD Unaí">
+        <div>
+          <div class="footer-brand-name">Assembleia de Deus<br>Campo de Unaí</div>
+          <div class="footer-brand-sub">Ministério de Madureira · MG</div>
+        </div>
+      </div>
+      <p class="footer-desc">Igreja Evangélica comprometida com a pregação do Evangelho e o crescimento espiritual da comunidade de Unaí e região.</p>
+      <div class="footer-social">
+        <button onclick="abrirInsta()" class="social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <button onclick="abrirWA()" class="social-btn" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a onclick="sec('pastor')">Palavra do Pastor</a></li>
+        <li><a onclick="sec('cultos')">Horários de Culto</a></li>
+        <li><a onclick="sec('destaques')">Destaques</a></li>
+        <li><a onclick="sec('eventos')">Eventos</a></li>
+        <li><a onclick="goGaleria()">Galeria de Fotos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cultos</h4>
+      <ul>
+        <li><a>Domingo 09h — EBD</a></li>
+        <li><a>Domingo 19h — Culto</a></li>
+        <li><a>Quarta  19h30 — Curso</a></li>
+        <li><a>Quinta 07h — Consagração</a></li>
+        <li><a>Quinta 19h30 — Culto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a onclick="wa('')">WhatsApp</a></li>
+        <li><a href="mailto:admu.sede@gmail.com">admcu.sede@gmail.com</a></li>
+        <li><a>Unaí — MG</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Assembleia de Deus — Campo de Unaí. Todos os direitos reservados.</p>
+    <p class="footer-cnpj">CNPJ: 13.659.769/0001-68 - Ministério de Madureira · Unaí, MG</p>
+  </div>
+</footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ════════ PAGE 2: GALERIA ════════ -->
+<div id="page-galeria" class="page galeria-page">
+
+<nav class="nav">
+  <div class="nav-logo" onclick="goHome()" style="cursor:pointer;">
+    <img src="Imagens/LOGO ADUC.jpg" alt="Logo AD Unaí">
+    <div class="nav-logo-text">
+      <span class="nav-logo-title">Assembleia de Deus</span>
+      <span class="nav-logo-sub">Campo de Unaí · MG</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="goHome()">← Voltar ao início</a></li>
+  </ul>
+  <button class="nav-cta" onclick="goHome()">Início</button>
+</nav>
+
+<div class="galeria-hero">
+  <div class="section-label" style="margin-bottom:12px;">Registros Fotográficos</div>
+  <h1>Galeria de <span style="color:var(--gold)">Fotos</span></h1>
+  <p>Congressos, eventos e registros dos cultos — atualizado mensalmente</p>
+</div>
+
+<div class="galeria-body">
+
+  <!-- BLOCO 1 -->
+  <div class="galeria-section fade" id="bloco-1">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 1 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <div class="galeria-slot-label">Adicione uma foto<br><span style="font-size:10px;color:var(--border)">src="fotos/bloco1-foto1.jpg"</span></div>
+        </div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <div class="galeria-slot-label">Adicione uma foto</div>
+        </div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          <div class="galeria-slot-label">Adicione uma foto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="galeria-section fade" id="bloco-2">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 2 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="galeria-section fade" id="bloco-3">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 3 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="galeria-section fade" id="bloco-4">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 4 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 5 -->
+  <div class="galeria-section fade" id="bloco-5">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 5 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 6 -->
+  <div class="galeria-section fade" id="bloco-6">
+    <div class="galeria-section-header">
+      <div class="galeria-section-title">Bloco 6 — [Mês/Tema]</div>
+      <div class="galeria-section-month">Adicione o mês aqui</div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">1</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">2</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+      <div class="galeria-slot" onclick="openLb(this)">
+        <div class="galeria-slot-num">3</div>
+        <div class="galeria-slot-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg><div class="galeria-slot-label">Adicione uma foto</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /galeria-body -->
+
+<footer style="background:#060f20;padding:32px 24px;border-top:1px solid rgba(255,255,255,0.06);">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <p style="font-size:12px;color:rgba(255,255,255,0.2);">© 2026 Assembleia de Deus — Campo de Unaí </p>
+    <button onclick="goHome()" style="background:none;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:13px;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:'Sora',sans-serif;">← Voltar ao início</button>
+  </div>
+</footer>
+
+</div><!-- /page-galeria -->
+
+<!-- LIGHTBOX -->
+<div id="lb" onclick="closeLb(event)">
+  <button id="lb-close" onclick="closeLb()">×</button>
+  <div style="display:flex;align-items:center;justify-content:center;width:80vw;height:80vh;">
+    <p style="color:rgba(255,255,255,0.3);font-family:'Sora',sans-serif;font-size:16px;text-align:center;">Adicione a tag &lt;img&gt; dentro do .galeria-slot<br>para ver a foto aqui no lightbox.</p>
+  </div>
+  <div id="lb-counter"></div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<button class="wa-float" onclick="abrirWA()">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</button>
+<script>
+
+// ── PAGE NAVIGATION ──
+function goHome() {
+  document.getElementById('page-home').classList.add('active');
+  document.getElementById('page-galeria').classList.remove('active');
+  window.scrollTo(0, 0);
+}
+function goGaleria() {
+  document.getElementById('page-home').classList.remove('active');
+  document.getElementById('page-galeria').classList.add('active');
+  window.scrollTo(0, 0);
+  initFade();
+}
+
+// ── SCROLL TO SECTION ──
+function sec(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── WHATSAPP ──
+function wa(msg) {
+  var m = msg || 'Olá! Vim pelo site da Assembleia de Deus de Unaí.';
+  window.open('https://wa.me/5561999580901?text=' + encodeURIComponent(m), '_blank');
+}
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  var m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── LIGHTBOX ──
+function openLb(slot) {
+  var img = slot.querySelector('img');
+  var lb = document.getElementById('lb');
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(e) {
+  if (!e || e.target === document.getElementById('lb') || e.target.id === 'lb-close') {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLb({ target: document.getElementById('lb') });
+});
+
+// ── FADE IN ──
+function initFade() {
+  var els = document.querySelectorAll('.fade');
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  els.forEach(function(el) { obs.observe(el); });
+}
+initFade();
+function abrirInsta() {
+  var i = 'aducampo' + '.sede';
+  window.open('https://www.inst' + 'agram.com/' + i, '_blank');
+}
+function abrirWA() {
+  var p = ['55','61','9','99580901'];
+  var m = encodeURIComponent('Olá! Vim pelo site da Assembleia de Deus de Unaí.');
+  window.open('https://wa' + '.me/' + p.join('') + '?text=' + m, '_blank');
+}
+
+function abrirInsta() {
+  window.open('https://www.instagram.com/' + 'aducampo.sede', '_blank');
+}
+
+</script>
+</body>
+</html>
